@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texty"
+version = "0.1.0"
+description = "Vietnamese text utilities: normalize tone marks, conversions, and helpers."
+authors = [
+  { name = "texty maintainers" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+readme = { text = "Utilities for Vietnamese text processing. Includes tone mark normalization to the old convention (òa/úy), and helpers.", content-type = "text/markdown" }
+keywords = ["vietnamese", "text", "nlp", "tone", "normalize"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Text Processing :: Linguistic"
+]
+
+[project.urls]
+Homepage = "https://example.com/texty"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["texty*"]
