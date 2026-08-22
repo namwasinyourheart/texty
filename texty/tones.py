@@ -207,25 +207,7 @@ def are_vowels_adjacent(word):
 
     return True
 
-def normalize_tone_mark(sentence):
-    """Normalize tone mark positions for all words in a Vietnamese sentence."""
-    """
-        Chuyển câu tiếng việt về chuẩn gõ dấu kiểu cũ.
-        :param sentence:
-        :return:
-        """
-    # sentence = sentence.lower()
-    words = sentence.split()
-    for index, word in enumerate(words):
-        words[index] = normalize_word_tone_mark(word)
-    return ' '.join(words)
-
-
 """
     End section: Chuyển câu văn về cách gõ dấu kiểu cũ: dùng òa úy thay oà uý
     Xem tại đây: https://vi.wikipedia.org/wiki/Quy_t%E1%BA%AFc_%C4%91%E1%BA%B7t_d%E1%BA%A5u_thanh_trong_ch%E1%BB%AF_qu%E1%BB%91c_ng%E1%BB%AF
 """
-
-
-if __name__ == "__main__":
-    print(normalize_tone_mark("hoà khoá úy uý"))

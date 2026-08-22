@@ -1,8 +1,15 @@
+"""Utility functions that compose lower-level texty modules.
+
+Vocabulary lookups (Vietnamese syllable / English word dictionaries) plus
+convenience text helpers such as tone-mark normalization.
+"""
+
 import re
 from pathlib import Path
 from typing import Iterable, Set
 
 from .config import settings
+from .tones import normalize_word_tone_mark
 
 try:
     import nltk
@@ -60,6 +67,14 @@ def is_english_word(word: str) -> bool:
     return bool(word.strip()) and word.lower() in _ENGLISH_WORDS
 
 
+def normalize_tone_mark(sentence: str) -> str:
+    """Normalize tone mark positions for all words in a Vietnamese sentence."""
+    words = sentence.split()
+    for index, word in enumerate(words):
+        words[index] = normalize_word_tone_mark(word)
+    return ' '.join(words)
+
+
 def _bootstrap_vietnamese_vocab() -> None:
     vocab_path = settings.vietnamese_syllable_vocab_path
     if vocab_path is None:
@@ -72,3 +87,15 @@ def _bootstrap_vietnamese_vocab() -> None:
 
 
 _bootstrap_vietnamese_vocab()
+
+__all__ = [
+    "is_english_word",
+    "is_vietnamese_syllable",
+    "load_vietnamese_syllable_vocab",
+    "normalize_tone_mark",
+    "register_vietnamese_syllables",
+]
+
+
+if __name__ == "__main__":
+    print(normalize_tone_mark("hoà khoá úy uý"))

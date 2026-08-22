@@ -10,10 +10,10 @@ from .tones import (
     word_to_telex,
     sentence_to_telex,
     normalize_word_tone_mark,
-    normalize_tone_mark,
     is_valid_vietnamese_word,
     are_vowels_adjacent,
 )
+from .utils import normalize_tone_mark
 
 __all__ = [
     "convert_windows1252_to_utf8",

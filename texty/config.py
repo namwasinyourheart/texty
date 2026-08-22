@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     vietnamese_syllable_vocab_path: Path | None = Path(__file__).resolve().parent / "data" / "SYLLABLES_20260721.txt"
 
+    vietnamese_syllable_db_path: Path | None = Path(__file__).resolve().parent / "data" / "SYLLABLES.jsonl"
+
     class Config:
         env_prefix = "TEXTY_"
         case_sensitive = False
